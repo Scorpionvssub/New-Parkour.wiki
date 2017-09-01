@@ -92,3 +92,129 @@ Scoreboard:
   - '&8'
   - '&3Time:'
   - '&9%time%'</code></pre>
+
+Sidenote: Signs will change in the future to allow more options.
+
+After you have finished adjusting everything in the main config file lets had on to some commands available to admins.
+
+First build up an arena that you wish to use lets call the arena GitHub.
+Pick your starting point + yaw/pitch direction and write:
+
+<pre><code>/pk create GitHub</code></pre>
+
+After this is done you need to define a finish line.
+Make your way towards the finish line and place any checkpoints you wish to have along the way.
+
+Default block for checkpoint: iron plate
+Default block for finish line: gold plate
+
+Next we need to set a global lobby if you haven't already that will be used to send the players to when they finish a course or leave early.
+This can be achieved using:
+<pre><code>/pk setlobby</code></pre>
+
+When this is done in essence the arena is ready BUT you may want to adjust the arena fail blocks.
+To do this you must go into the arena.yml file which holds your newly created GitHub arena.
+
+<pre><code>arena:
+  GitHub:
+    loc: 
+      world: 
+      x: -4.300000011920929
+      y: 73.0
+      z: 360.30000001192093
+      pitch: 41.85
+      yaw: 58.650043
+    broadcast: 'false' 
+    blocks:
+    - STATIONARY_LAVA
+    - STATIONARY_WATER
+#Lets say I want grass blocks to act as a fail block.
+    - GRASS
+    winblock: GOLD_PLATE
+    checkpointblock: IRON_PLATE
+    time: 0
+    user: Unknown
+    icon: sign
+    name: '&3GitHub'
+arenaList:
+- GitHub</code></pre>
+
+Info:
+Arena:
+  GitHub: #The arena we just created.
+  loc: #The location the player will spawn with faced direction
+  broadcast: true/false #wether we should announce to the online players when a player finishes an arena.
+  blocks: #A list of blocks players are not allowed to setup on.
+  winblock: #The 1 block that will act as the win.
+  checkpointblock #the block players will teleport back to if they stepped on it and fail afterwards.
+
+  time: #These 2 settings correspond with the time taken to finish a course. Fastest time wins.
+  user: ^^^^^^^^^^^^^^^
+  icon: #The item this arena provides when a player checks his purchases arenas(explained more later on).
+  name: #name of the icon given in the gui.
+
+Parkour is setup to work with purchases, either via points which require PointsSystemAPI
+https://www.spigotmc.org/resources/pointsystem-api.20241/
+Or vault and essentials or any other economy plugin such as Iconomy.
+
+Hard depends(Plugins that must be on the server at all times:
+- Vault
+
+Soft depends(Optional plugins)
+- PointSystem(API)
+- Leave(for /leave) -> Explained below.
+
+After you setup the arena with /pk create you and adjusted anything in the arena.yml for that arena.
+We move on to some universal settings:
+
+<pre><code># 
+#           Name: NewParkour                    #
+#           Config Version: 1.0                 #
+#           Only change this if i say so!       #
+#           ConfigRelation: Universal           #
+Settings:
+  prefix: '&3[&9Universal&3]'
+  playertoggler: '&6[&9PlayerToggler&6]'
+  toggleItem: EYE_OF_ENDER
+  togglerlocation: 0
+  leavearenaName: '&6[&9Leave Arena&6]'
+  leavearenaItem: EMERALD
+  leavelocation: 8
+  noperm: '&4You are lacking permissions'
+  notallowed: '&4This command is not allowed during the minigame!'
+CommandWhitelist:
+- /pk
+- /parkour
+- /hrace
+Gui:
+  Title: '&3Arena Shop'
+  Accept: '&2Buy arena'
+  Deny: '&4Cancel purchasing'</code></pre>
+
+Parkour allows items to be used for hiding a player and leaving the arena without using a command.
+These items can be defined in the universalconfig.yml as shown above under toggleitem(hide a player) and leaveitem(leave an arena)
+Their original inventory is stored and these items given on arena join.
+
+To leave any arena without the use of an item either due to a bug or otherwise:
+<pre><code>/pk leave</code></pre>
+Or 
+<pre><code>/leave</code></pre>
+Requires: https://www.spigotmc.org/resources/leave-command.16768/
+
+By default parkour does not allow many commands to be ran by anyone not even ops.
+You can however globally whitelist commands in the universalconfig.yml under WhitelistCommands:
+
+When everything from config to arena and universal settings are done you can start your server and enjoy your new arena!
+
+Additional info:
+Guis:
+
+When a player first time hits a sign containing the arena named GitHub, they are prompted with a gui to purchase this arena.
+This purchase is permanent so they don't have to do this every single time they wanna play.
+The arena is stored under their unique id or uuid for short, this code will never change even if they are thinking of changing their name.(Unless you switch from online to offline mode or vise versa).
+Players when purchases an arena can use /pk arenas to rejoin an arena at any given time, aslong as they aren't in a minigame.
+When /pk arenas is ran a gui will popup showing their purchased arena's and can click on them to join them leaving the signs meaningless.
+
+There you go, you should now have an arena set up for your parkour needs :)
+
+If I missed anything do let me know!
