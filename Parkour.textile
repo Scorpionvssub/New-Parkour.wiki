@@ -7,7 +7,7 @@ Common fail blocks include but are not limited to: water lava and void.
 
 To begin you must setup
 
-<pre><code><pre><code><pre><code>#################################################
+<pre><code>#################################################
 #           Name: NewParkour                    #
 #           Config Version: 1.2                 #
 #           Only change this if i say so!       #
