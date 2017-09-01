@@ -5,7 +5,9 @@ Mainly because it can be very hard to accomplish a course and win it.
 The basic idea behind the minigame is to jump over a course of blocks and avoid so called fail blocks.
 Common fail blocks include but are not limited to: water lava and void.
 
-To begin you must setup
+To begin I advice to first check the config make sure everything is as you want it to be.
+Changes can be made at any time but always good to have this done from the get go.
+Below is the full configuration file for parkour as of config version 1.2 and plugin version 1.7.
 
 <pre><code>#################################################
 #           Name: NewParkour                    #
@@ -89,4 +91,4 @@ Scoreboard:
   - '&9%arena%'
   - '&8'
   - '&3Time:'
-  - '&9%time%'</code></pre></code></pre></code></pre>
+  - '&9%time%'</code></pre>
