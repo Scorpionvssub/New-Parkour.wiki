@@ -5,7 +5,7 @@ Mainly because it can be very hard to accomplish a course and win it.
 The basic idea behind the minigame is to jump over a course of blocks and avoid so called fail blocks.
 Common fail blocks include but are not limited to: water lava and void.
 
-`#################################################
+``#################################################
 #           Name: NewParkour                    #
 #           Config Version: 1.2                 #
 #           Only change this if i say so!       #
@@ -87,4 +87,4 @@ Scoreboard:
   - '&9%arena%'
   - '&8'
   - '&3Time:'
-  - '&9%time%' `
+  - '&9%time%'``
