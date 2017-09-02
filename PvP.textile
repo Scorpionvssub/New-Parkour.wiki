@@ -1,0 +1,28 @@
+PvP or Player versus Player is a minigame set between multiple players fighting to the death.
+
+This minigame however isn't standard and just another pvp with kits and abilitys.
+What does this specific one do differently than all others?
+Good question! don't know! haha
+
+but in all seriousness...
+This minigame is ment to be as out there as possible and provide as many kit abilitys as possible.
+
+While you cant make the plugin do more abilitys than you the plugin is coded to do, you can make multiple instances of the same ability.
+
+For example in the wolves ability you can have 1 kit spawn in 3 wolves, another 5, another 100(bit many but its possible)...
+
+Lets start from the top.
+PvP is setup to work with gui's and signs.
+There is no method to create the sign other than commands.(More info below)
+When a player joins an arena via sign they are given a chest that they can "fake place" or interact with, which will open a GUI/Inventory with kit classes.
+These kit classes are permission related and their name is your permission(lower case)//More info further down and in the kits file.
+
+They must choose a class for example default and this will open a new gui with your own created kits.
+As soon as they pick a kit they are teleported to the arena spawn where they are placed in a X second safespawn mode which prevents them from attacking and being attacked.
+This is to avoid spawn killing.
+
+To begin your arena adventure you must first build your main lobby for the minigame.
+Note: You can make all minigames return to the same lobby if you choose to do so.
+
+To create the lobby type:
+<pre><code>/pvp setlobby</code></pre>
