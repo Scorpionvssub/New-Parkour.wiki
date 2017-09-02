@@ -36,12 +36,12 @@ Now lets move on to some arena's!
 Create a save haven/spawn the players will spawn at when they die/join the arena.
 pick your location and do:
 //Example arena is again GitHub
-<pre><code>/pk create GitHub</code></pre>
+<pre><code>/pvp create GitHub</code></pre>
 Now when a player attempts to join they will spawn here.
 
 Next build your arena for the players to fight.
 Pick a spawn location and do:
-<pre><code>/pk setsafespawn <arena></code></pre>
+<pre><code>/pvp setsafespawn <arena></code></pre>
 This marks the spawn location after a player chose a kit.
 
 In order to allow anyone to fight in this arena the flag pvp must be set to true/allow.
