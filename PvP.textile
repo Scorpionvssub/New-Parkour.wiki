@@ -1,5 +1,9 @@
 PvP or Player versus Player is a minigame set between multiple players fighting to the death.
 
+Requirements for this section are:
+- WorldEdit
+- WorldGuard(pvp flag)
+
 This minigame however isn't standard and just another pvp with kits and abilitys.
 What does this specific one do differently than all others?
 Good question! don't know! haha
@@ -26,3 +30,384 @@ Note: You can make all minigames return to the same lobby if you choose to do so
 
 To create the lobby type:
 <pre><code>/pvp setlobby</code></pre>
+
+Now lets move on to some arena's!
+
+Create a save haven/spawn the players will spawn at when they die/join the arena.
+pick your location and do:
+//Example arena is again GitHub
+<pre><code>/pk create GitHub</code></pre>
+Now when a player attempts to join they will spawn here.
+
+Next build your arena for the players to fight.
+Pick a spawn location and do:
+<pre><code>/pk setsafespawn <arena></code></pre>
+This marks the spawn location after a player chose a kit.
+
+In order to allow anyone to fight in this arena the flag pvp must be set to true/allow.
+The plugin features will(unless bug arise) only allow pvp where the pvp flag is enabled.
+This should mark the setup as finished.
+Lets move on to some configs and arena settings.
+
+#Note: As of writing this message pvp is still being constructed for most of it.
+#Some info may be missing.
+<pre><code>Settings:
+  console: 'You can only do these commands in-game'
+  prefix: '&3[&9PvP&3]'
+  noperm: '&4You don''t have permission to do/use this'
+  lobbyset: '&3Set lobby in world &9{0}'
+  exists: '&3Arena &9{0} &3already exists'
+  noexist: '&3Arena &9{0} &3does not exist'
+  created: '&3Succesfully created arena &9{0}'
+  removed: '&3Succesfully removed arena &9{0}'
+  notingame: '&4You are not in any arena'
+  joined: '&3You joined arena &9{0}&3. Use the chest to pick a kit'
+  pluginsign: '&3This sign is already taken'
+  signmade: '&3Succesfully set the sign for arena &9{0}'
+  safespawnset: '&3Safe spawn set for arena &9{0}'
+  kitchooser: '&3Kit Chooser'
+  kitchooserI: '%type% Kits'
+  removearena: true #Should we remove the arena on sign destroy?
+  signremove: '&3Sign succesfully removed for arena &9{0}'
+  left: '&3You left the arena'
+
+
+#Indept pvp settings/messages:
+  safezoned: '&3Player &9{0} &3is invunerable at this moment Reason: {1}'
+  lazerdeath: '&3Player &9{0} &3was killed by &9{1} &3using a &9laser'
+  arrowdeath: '&3Player &9{0} &3was killed by an &9{2} &3shot by &9{1}'
+  wolfkill: '&3Player &9{0} &3got devoured by &9{1}&3''s &9wolf'
+  zombiekill: '&3Player &9{0} &3failed to  beat of a horde of &9zombies &3sent by &9{1}'
+  cqkill: '&3Player &9{0} &3was killed by &9{1} &3using a &9{2}'
+
+
+help:
+- '&9/pvp leave &3- Leave an arena'
+
+helpAdmin:
+- '&9/pvp setlobby &3- Set the lobby for pvp'
+- '&9/pvp delete/remove <arena> &3- Removes the arena'
+- '&9/pvp addsign <arena> &3- Sets the sign for joining an arena'
+- '&9/pvp create <arena> &3- Create an arena'
+- '&9/pvp setsafespawn <arena> &3 Set the safespawn location for arena'
+- 'Quick note: people will have a 10 second safety spawn where they cannot be hit or hit others'
+
+
+SignList: #Valid variables: %arena%
+- '%prefix%'
+- '&9%arena%'
+- '&3Join'
+- ''
+
+Scoreboard: #Valid variables: %arena% %kills% %deaths% %k/d% ===> More to come!
+  Title: '&3===[&9PvP&3]==='
+  List:
+  - '&3Arena:'
+  - '&9%arena%'
+  - '%space%'
+  - '&3Kills:'
+  - '&9%kills%'
+  - '%space%'
+  - '&3Deaths:'
+  - '&9%deaths%'
+  - '%space%'
+  - '&3K/D Ratio:'
+  - '&9%k/d%'
+  - '%space%'
+  - '&3SafeSpawn'
+  - '&9%safe%'</code></pre>
+
+The signs can be set to anything you desire text wise, so you can just make it read "hello" and it will still direct you to the arena.
+
+For the scoreboard you can currently add upto 20 lines of text including spaces.
+Variables currently present within the scoreboard are: %space% %kills% %deaths% %k/d% %safe% and %arena%
+
+<pre><code>  GitHub:
+    loc:
+      world: world
+      x: -0.5881182866305515
+      y: 73.0
+      z: 359.83593239957474
+      pitch: 35.550003
+      yaw: 55.200043
+    safespawn:
+      loc:
+        world: world
+        x: -0.5881182866305515
+        y: 73.0
+        z: 359.83593239957474
+        pitch: 35.550003
+        yaw: 55.200043
+</code></pre>
+
+Above is the only data any pvp arena will hold.
+All other settings are controlled in the ability section.
+
+<pre><code>abilitys:
+#Each ability wether via update page or here(if added before release) will be displayed so you know how to edit them.
+  quake: #this can be named anything. In the kits under ability: this section is called and type determens everything.
+#While you cant add-on new abilitys in general you can create multiple under different names where type is the same.
+#and the settings for them are different to the other.(For an example match quake -> quakepro
+#Do not however create 2 of the same ability names!
+    type: 'quake'
+    settings:
+      distance: 5 #How far can the gun reach before stopping
+      shootsound: 'entity_guardian_attack' #What sound should be played when they use the fun
+      sounddistance: 5 #how far in radius should the sound be played
+      soundpitch: 5 #How high/low should the sound be played. Note you cannot change volume. Thats done client side.
+      damage: 3 #How much damage should max be dealt
+      leway: 0.5 #How far can they miss?, making it spot on can often lead in missing where its supposed to hit. Recommended is 0.5
+      cooldown: 20 #How long in seconds after using should we disallow usage. Note: No permission exists to override the cooldown.
+  quakepro: #A better version of quake;, ment to do high damage
+    type: 'quake'
+    settings:
+      distance: 10
+      shootsound: 'entity_guardian_attack'
+      sounddistance: 10
+      soundpitch: 5
+      damage: 10
+      leway: 0.5
+      cooldown: 30
+  wolf:
+    type: 'wolf' #allows the user to spawn in wolfs
+    settings:
+      amount: 3 #how many wolves are allowed to be spawned in
+      cooldown: 30 #How long in seconds after used should the player be allowed to use this ability again
+  wolfpro:
+    type: 'wolf'
+    settings:
+      amount: 6
+      cooldown: 30
+  wither:
+    type: 'wither'
+    settings:
+      cooldown: 10 #Set to 0 to disable the cooldown(E.X to make a wither kit that only fires wither skulls)</code></pre>
+
+As you can see abilitys are not directly set in stone.
+Lets first look at some pre-made kits.
+
+<pre><code>KitList:
+- '&3Default' #Permission: kitpvp.kits.default
+- '&3Members' #Permission: kitpvp.kits.member
+
+Kits:
+  Default:
+    Starting_Kit:
+#The name below is the name you should give to the kit in general, where a space must be a _
+      name: '&3Starting Kit'
+
+#The icon that shows up in the gui under kit selection
+      icon: 'iron_sword'
+
+#Here you add the armour which will be added straight onto the players armour slots.
+#Armour works as follows:
+#type: <Material type> for example iron_helmet (must)
+#name: The name shown instead of vanilla item name. Color supported! (optional)
+#lorelist: (optional)
+#- 'lore1'
+#- 'lore2' #all lores are color supported and can be as many as a screen basicly allows.
+#enchant: (Must be a list, but enchants are optional)
+#- '<enchant>:<level> Note: These must be java/bukkit names such as durability instead of unbreaking, the plugin supports unsafe enchants
+      armour:
+        helm:
+          type: 'iron_helmet'
+          name: '&3Starter helm'
+          lorelist:
+          - '&3A starter helmet'
+          - '&9Breaks easily'
+          enchant:
+          - 'durability:5'
+        chest:
+          type: 'iron_chestplate'
+        legs:
+          type: 'iron_leggings'
+        boots:
+          type: 'iron_boots'
+
+#weapon is your main weapon used to battle another player.
+#the weapon section supports names colors enchants and lores.
+#Same principal applies to both armour and secondary but secondary has additional settings. More info below.
+      weapon:
+        type: 'iron_sword'
+        name: '&3Starter Sword'
+        lorelist:
+        - '&3A starter weapon'
+        - '&9Kill them!'
+        enchant:
+        - 'damage_all:3'
+
+#secondary is usually used for ability items and therefor has an additional setting.
+#      secondary:
+#        type: 'skull:1'
+#This would when the # are removed give a wither skull(amount is always 1)
+#within the ability file there is a section which tells you which item should be used for what ability
+
+#Inventoryaddons stands for additional items you may wanna add to the players inventory such as arrows.
+#The setup is pretty simple where you can add quantity and data type.
+#below example will give you 1 notch/op apple.
+#The setup is as follows: <item>:<amount of the item>:<data>
+#Every item has a specific data such as golden apple is 0 and notch is 1
+      inventoryaddons:
+      - 'golden_apple:1:1'
+#If you want you can fill any additional inventory slots with soups that the player can use to heal themselves.
+      soup: 20
+
+#Below is a ranger kit which adds 64 arrows to the players inventory.
+#You can increase the amount to 128 by replacing 64 with 128. Minecraft will automaticly create 2 stacks for the player.
+    Ranger_Kit:
+      name: '&3Ranger Kit'
+      icon: 'bow'
+      armour:
+        helm:
+        chest:
+        legs:
+        boots:
+      weapon:
+        type: 'bow'
+        name: '&3Archer Bow'
+        lorelist:
+        - '&3Are you legolas?'
+        - '&9Hit their heads!'
+      inventoryaddons:
+      - 'arrow:64:0'
+      soup: 20
+#the following kit uses an ability with its secondary(must) weapon.
+#The only kit that has no specific secondary item is the witch ability(kit) which adds potions to the inventory.
+#All others are item specific
+#in this example i made the quake kit which utilizes the use of the wood_hoe to activate the ability.
+#You cannot use a different item to activate it but you can adjust its overall damage and other settings in the pvpabilitys.yml
+  Members:
+    Quake_Kit:
+      name: '&3Quake Kit'
+      icon: 'wood_hoe'
+      armour:
+        helm:
+        chest:
+        legs:
+        boots:
+      weapon:
+        type: 'bow'
+        name: '&3Archer Bow'
+        lorelist:
+        - '&3A kit with a gun!'
+      secondary:
+        type: 'wood_hoe'
+        name: '&3Quake Gun'
+        lorelist:
+        - 'Click to fire a laser'
+      ability: 'quake'
+      inventoryaddons:
+      - 'arrow:64:0'
+      soup: 20
+    Wolf_Kit:
+      name: '&3Wolf Kit'
+      icon: 'bone'
+      armour:
+        helm:
+        chest:
+        legs:
+        boots:
+      weapon:
+        type: 'diamond_sword'
+        name: '&3wolf sword'
+        lorelist:
+        - '&3A kit with wolves'
+      secondary:
+        type: 'bone'
+        name: '&3Wolf Spawner'
+        lorelist:
+        - 'Click to summon wolves'
+      ability: 'wolf'
+      soup: 20
+    Wither_Kit:
+      name: '&3Wither Kit'
+      icon: 'skull_item:1'
+      armour:
+        helm:
+        chest:
+        legs:
+        boots:
+      weapon:
+        type: 'diamond_sword'
+        name: '&3wolf sword'
+        lorelist:
+        - '&3A kit with wolves'
+      secondary:
+        type: 'bow'
+        name: '&3wither skull shooter'
+        lorelist:
+        - 'Shoot wither skulls'
+      inventoryaddons:
+      - 'arrow:1:0'
+      ability: 'wither'
+      soup: 20
+    Zombie_Kit:
+      name: '&3Zombie Kit'
+      icon: 'skull_item:2'
+      armour:
+        helm:
+        chest:
+        legs:
+        boots:
+      weapon:
+        type: 'gold_sword'
+        name: '&3Slayer'
+        lorelist:
+        - '&3A kit with zombies'
+      secondary:
+        type: 'skull_item:2'
+        name: '&3zombie spawner'
+        lorelist:
+        - 'Spawn in zombies'
+      ability: 'zombie'
+      soup: 20</code></pre>
+
+Kits are set to hold a lot of stuff and allow a lot of settings to do what you want.
+From top to bottom:
+KitList:
+  - default
+  - members
+While these names are not set in stone they do mark the permission a player needs in order to use all the kits in that class.
+Per default all kit classes are false in permission so you must add "kitpvp.kits.default" if you want your free users(non donaters) to use the default kits.
+
+under kits: we place the group this case default.
+under that we mark the name of the kit that will be given.
+The name of the kit must be the exact same as the kit itself where a space will automaticly be replaced with a _
+Currently pvp does not allow colouring of leather but does support leather_chaps in general.
+
+Each item can be named enchanted and lored to your desire and every bit of it is color supported so you can choose to have colored lore.
+Some section are also subject to allow data to be added for instance icons, secondary weapon and inventoryaddons.
+
+icon and secondary work as follows.
+icon: <item type>:<data> (E.X skull_item:1) which will return a wither skull icon.
+secondary:
+  type: 'skull_item:1'
+  name: '&3wither skull shooter'
+  lorelist:
+  - 'Shoot wither skulls'
+Quick note: Wither ability also works with a bow.
+
+Inventoryaddons require a type:amount:data to work E.X. 'arrow:64:0' (Tipped arrows if you know them also work)
+
+Enchants can be added to armour weapons and secondary's to add that extra bit of...flare.
+Wither kit + bow will still require an arrow(atleast 1).
+
+currently the plugin does not support many abilitys and those it does support are added already to the ability.yml folder.
+To mark an ability alongside a kit you need to tell which ability group it has to grab the type from.
+E.X: ability: wolfpro
+This will set the user of the kit to, when hitting the bone, spawn in 6 wolves.
+Type of ability currently supported:
+#wolf(bone)
+#wither(bow+arrow/skull_item:1)
+#quake(wood hoe)
+
+Quake has more options than any ability currently listed.
+That's because there are more mechanics at play.
+- distance #how far it reaches
+- shootsound #sound played when using the hoe
+- sounddistance/pitch #how far and high the sound is.
+- damage #The maximum damage the quake gun can do.
+- leway #this option is to set how far in xyz format you can miss yoru target for it to still damage the entity aimed at.
+- cooldown #how long till you can use the ability again.
+
+If I missed anything please let me know or open an issue!
