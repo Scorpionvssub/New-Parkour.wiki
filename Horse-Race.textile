@@ -24,6 +24,15 @@ To mark a finish line you need to break some ground blocks(Not world edit suppor
 Place a line of 3x10 or however big you want the finish line to be and type of block you want and fill the hole you made.
 Note: Doesn't have to be 3x10 but this is best.
 
+Now pick a location for the lobby and use:
+<pre><code>/hrace setlobby</code></pre>
+This will set the players to respawn to that world.
+
+Adviced currently as of writing this page is to only change the color on the signs.
+All minigames existing in this plugin have the ability and will eventually only support command sign creation.
+<pre><code>/hrace addsign <arena></code></pre>
+This means that soon you will need to "place" a sign, exit out of the opened menu, and use the command above.
+
 After this is done you will have to restart the server to load the settings.
 (Best to stop the server if you haven't done the following steps).
 
@@ -75,3 +84,62 @@ Countdown:
   type: TITLE
   title: '&3Arena: &9%arena%'
   counter: '&9'code></pre>
+
+Above as you can see is the "horseconfig.yml" which holds your countdown sign setup and more.
+Currently the plugin is working best using TitleAPi but can work with xp aswell.
+
+Requirements for Horse Race:
+optional:
+- titleapi(latest version).
+
+Lets move on to the horsearenas.yml
+
+<pre><code>arena:
+  GitHub:
+    pos:
+      '1':
+        world: world
+        x: -6.919484584660066
+        y: 73.0
+        z: 359.3474258801209
+        pitch: 41.85
+        yaw: 58.650043
+      '2':
+        world: world
+        x: -5.300000011920929
+        y: 73.0
+        z: 359.8915039849808
+        pitch: 41.85
+        yaw: 58.650043
+      '3':
+        world: world
+        x: -3.659203706354734
+        y: 74.0
+        z: 359.50244137523856
+        pitch: 41.85
+        yaw: 58.650043
+      '4':
+        world: world
+        x: -0.6969146143779706
+        y: 73.0
+        z: 360.3530102918447
+        pitch: 41.85
+        yaw: 58.650043
+    commandslist:
+    - give <player> diamond 1
+    - crate key <player> horse 1
+    winblock: CONCRETE
+    maxplayers: 4
+arenaList:
+- GitHub
+</code></pre>
+
+In the horsearenas.yml you have less settings than you have with any other minigame.
+The horses are randomized by minecraft/your server itself so you don't control this, nor the plugin.
+You are however able to decrease the maximum players and able to give the winner some rewards by commands.
+You can also if you didn't use concrete, adjust the winblock(multiple, remember? the 3x10) required to finish.
+
+There are no universal settings related to horse race except for the commands whitelist.
+After you done all this start your server, and enjoy your horse race!
+
+If I missed anything feel free to open a new issue or pm me on spigot!
