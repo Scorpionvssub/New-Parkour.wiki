@@ -1,0 +1,77 @@
+Horse race...
+
+Horse race is an idea that came to mind because of my girlfriend(believe it or not)....
+
+She loves horses and I was working on this plugin and thought...why not combine them?
+So here it is....
+
+Anyway lets move on to some commands setups and info on how to create your own horse race properly!
+As of writing this page the horse race supports a maximum of 4 players.
+
+To begin we need to create our arena using 4 starter locations and a finish line.
+To define a starting location use:
+//Lets again use the arena named GitHub
+
+<pre><code>/hrace create GitHub</code></pre>
+This will mark the starting location for position 1.
+
+Incase it doesn't use the following command.
+<pre><code>/hrace setpos GitHub 1</code></pre>
+Pick the location for position 2 and replace the 1 with a 2.
+Do this until you have set all 4 positions.
+
+To mark a finish line you need to break some ground blocks(Not world edit supported yet).
+Place a line of 3x10 or however big you want the finish line to be and type of block you want and fill the hole you made.
+Note: Doesn't have to be 3x10 but this is best.
+
+After this is done you will have to restart the server to load the settings.
+(Best to stop the server if you haven't done the following steps).
+
+<pre><code># 
+#           Name: NewParkour                    #
+#           Config Version: 1.0                 #
+#           Only change this if i say so!       #
+#           ConfigRelation: Horse Race          #
+Settings:
+  console: Only allowed ingame
+  prefix: '&3[&9Horse Race&3]'
+  noperm: '&4You dont have permission to do this!'
+  lobbyset: '&3Lobby succesfully set in world &9{0}'
+  nolobby: '&4Lobby missing. Access denied!'
+  created: '&3Succesfully created arena &9{0}'
+  signcreated: '&3Join sign succesfully created for &9{0}'
+  joined: '&3You joined arena &9{0}&3. Transfering horse now...'
+  left: '&3You left arena &9{0}'
+  noexist: '&3Arena &9{0} &3does not exist!'
+  exists: '&3Arena &9{0} &3already exists'
+  posset: '&3Position for arena &9{0} &3set to &9{1}&3.'
+  started: '&3This arena is already going'
+  removed: '&3Succesfully removed arena &9{0}'
+  full: '&4This are is full'
+  playerleave: '&4Cancelled timer due to insufficient players in the arena!'
+  wallsign: '&3Wall sign has been changed to arena &9{0}'
+  nowallsign: '&4Thats not a correctly placed sign or even a sign'
+  signexists: '&3This sign already exists!'
+  signremove: '&3Sign removed for arena &9{0}'
+  noarena: '&4You are not in any arena'
+  help:
+  - '&3&m=-======-=&3[&9Horse Race&3]&3&m=-======-='
+  - '&9/hrace leave &3- To leave an arena'
+  - '&3&m=-======-=&3[&9Horse Race&3]&3&m=-======-='
+  helpadmin:
+  - '&3&m=-======-=&3[&9Admin&3]&3&m=-======-='
+  - '&9/hrace setpos <arena> <pos> &3- Sets position for arena'
+  - '&9/hrace create <arena> &3- Creates arena with <arena> name'
+  - '&9/hrace delete/remove <arena> &3- Removes an arena'
+  - '&9/hrace setlobby &3- Creates the lobby for the game horse race'
+  - '&9/hrace addsign <arena> &3- Creates the sign for you'
+  - '&9/hrace setpos <arena> <pos> &3- Set position for <arena>'
+  - '&3&m=-======-=&3[&9Admin&3]&3&m=-======-='
+Signs:
+  line1: '&9'
+  line2: '&3Join'
+  line3: '&9%current%&3/&9%max%'
+Countdown:
+  type: TITLE
+  title: '&3Arena: &9%arena%'
+  counter: '&9'code></pre>
