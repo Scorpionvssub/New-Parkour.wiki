@@ -49,13 +49,19 @@ The plugin features will(unless bug arise) only allow pvp where the pvp flag is 
 This should mark the setup as finished.
 Lets move on to some configs and arena settings.
 
-#Note: As of writing this message pvp is still being constructed for most of it.
-#Some info may be missing.
-<pre><code>Settings:
+<pre><code>#################################################
+#           Name: NewParkour                    #
+#           Config Version: 1.1                 #
+#           Only change this if i say so!       #
+#           ConfigRelation: PvP                 #
+#################################################
+
+Settings:
   console: 'You can only do these commands in-game'
   prefix: '&3[&9PvP&3]'
   noperm: '&4You don''t have permission to do/use this'
   lobbyset: '&3Set lobby in world &9{0}'
+  nolobby: '&3This game has no lobby!'
   exists: '&3Arena &9{0} &3already exists'
   noexist: '&3Arena &9{0} &3does not exist'
   created: '&3Succesfully created arena &9{0}'
@@ -79,6 +85,7 @@ Lets move on to some configs and arena settings.
   wolfkill: '&3Player &9{0} &3got devoured by &9{1}&3''s &9wolf'
   zombiekill: '&3Player &9{0} &3failed to  beat of a horde of &9zombies &3sent by &9{1}'
   cqkill: '&3Player &9{0} &3was killed by &9{1} &3using a &9{2}'
+  headshot: '&3Player &9{0} &3got shot in the head by &9{1}&3''s arrow'
 
 
 help:
@@ -99,7 +106,7 @@ SignList: #Valid variables: %arena%
 - '&3Join'
 - ''
 
-Scoreboard: #Valid variables: %arena% %kills% %deaths% %k/d% ===> More to come!
+Scoreboard: #Valid variables: %arena% %kills% %deaths% %k/d% %space% %safe% %abilitytimer% ===> More to come!
   Title: '&3===[&9PvP&3]==='
   List:
   - '&3Arena:'
@@ -107,20 +114,19 @@ Scoreboard: #Valid variables: %arena% %kills% %deaths% %k/d% ===> More to come!
   - '%space%'
   - '&3Kills:'
   - '&9%kills%'
-  - '%space%'
   - '&3Deaths:'
   - '&9%deaths%'
-  - '%space%'
   - '&3K/D Ratio:'
   - '&9%k/d%'
-  - '%space%'
   - '&3SafeSpawn'
-  - '&9%safe%'</code></pre>
+  - '&9%safe%'
+  - '&3Ability Cooldown:'
+  - '&9%abilitytimer%'</code></pre>
 
 The signs can be set to anything you desire text wise, so you can just make it read "hello" and it will still direct you to the arena.
 
-For the scoreboard you can currently add upto 20 lines of text including spaces.
-Variables currently present within the scoreboard are: %space% %kills% %deaths% %k/d% %safe% and %arena%
+For the scoreboard you can support up to 15 lines of text including spaces.
+Variables currently present within the scoreboard are: %space% %kills% %deaths% %k/d% %safe% and %arena%, %abilitytimer%
 
 <pre><code>  GitHub:
     loc:
@@ -144,6 +150,22 @@ Above is the only data any pvp arena will hold.
 All other settings are controlled in the ability section.
 
 <pre><code>abilitys:
+#Item types per ability that cannot be changed but must be used for them to work.
+#quake: wood_hoe
+#wolf: bone
+#zombie: zombie skull
+#wither: Wither Skull or bow + 1 arrow
+#creeper: creeper skull
+#fly: feather
+#witch (None -> Potions will be added)
+#speed(any type of boots)
+#rabbit (rabbit foot)
+#blaze (blaze rod)
+#tp kit(A Clock)
+#spider kit /(cobweb)
+#timestopper(ice)
+#irongolem(iron ingot)
+#hider kit(glass pane)
 #Each ability wether via update page or here(if added before release) will be displayed so you know how to edit them.
   quake: #this can be named anything. In the kits under ability: this section is called and type determens everything.
 #While you cant add-on new abilitys in general you can create multiple under different names where type is the same.
@@ -173,15 +195,32 @@ All other settings are controlled in the ability section.
     settings:
       amount: 3 #how many wolves are allowed to be spawned in
       cooldown: 30 #How long in seconds after used should the player be allowed to use this ability again
+      lifespan: 15 #How long till the wolves despawn
   wolfpro:
     type: 'wolf'
     settings:
       amount: 6
       cooldown: 30
+      lifespan: 20
   wither:
     type: 'wither'
     settings:
-      cooldown: 10 #Set to 0 to disable the cooldown(E.X to make a wither kit that only fires wither skulls)</code></pre>
+      cooldown: 10 #Set to 0 to disable the cooldown(E.X to make a wither kit that only fires wither skulls)
+  flight:
+    type: 'flight'
+    settings:
+      cooldown: 60
+      duration: 30 #Set the total time in seconds players can fly
+  zombie:
+    type: 'zombie'
+    settings:
+      amount: 2
+      cooldown: 60
+      lifespan: 10
+  fireball:
+    type: 'blaze'
+    settings:
+      cooldown: 10</code></pre>
 
 As you can see abilitys are not directly set in stone.
 Lets first look at some pre-made kits.
@@ -400,6 +439,9 @@ Type of ability currently supported:
 #wolf(bone)
 #wither(bow+arrow/skull_item:1)
 #quake(wood hoe)
+#flight(feather)
+#zombie(Zombie skull)
+#blaze(blaze rod)
 
 Quake has more options than any ability currently listed.
 That's because there are more mechanics at play.
