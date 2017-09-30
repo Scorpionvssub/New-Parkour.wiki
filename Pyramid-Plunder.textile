@@ -1,0 +1,164 @@
+Pyramid Plunder is a game in which you either run away with the block, or youmust break the block in order to win.
+Similar to parkour but with a twist.
+
+In this tutorial we will again me using the arena GitHub.
+Just to make it easier :)
+
+As with every game we need our lobby.
+
+<pre><code>/pp setlobby</code></pre>
+
+Next build your arena, using gold plate as finish and optionally iron plates as checkpoints.
+Advice is to build EVERY arena as a break type arena where 1 block is the 1 that must be broken in order to win.
+
+Pick a starting point and do:
+<pre><code>/pp create GitHub</code></pre>
+
+This will mark the starting location in any type. wether it is normal or break.
+Next make your definitive condition by doing:
+
+<pre><code>/pp setcondition GitHub <break/normal></code></pre>
+This will give either a pickaxe or the block we specify next when you join the arena.
+
+Note: You can change this at any given time! Signs will not auto update with this information but can be overwritten easily.
+
+Go to your block that will be the winning block the player must carry with them in order to win, target it and do:
+<pre><code>/pp setblock GitHub</code></pre>
+
+You will be notified of the block type in caps that will be used as winblock, its location is also marked.
+Now that that is done we are nearly ready.
+To allow our players to join this newly designed arena we need a way for them to join..
+Which as you guessed are via signs.
+
+Note: As of 1.9 its no longer possible to use the sign creator that opens when you place a sign. This only works with horse race.
+Command to be used is:
+<pre><code>/pp addsign GitHub 2</code></pre>
+
+This will mark the looked at sign with all required information for your players to join.
+Please note that existing signs from other minigames cannot be overwritten but those related to pyramid plunder can.
+After this is done we can join our arena, but we aren't done yet!
+
+Lets look at what we created so far.
+
+<pre><code>  GitHub:
+    loc: //location a player will spawn at when joining
+      world: world_the_end
+      x: -2.1136635868700653
+      y: 60.0
+      z: -16.21268039724669
+      pitch: 14.39995
+      yaw: -198.89902
+    commandslist: //commands to run after they finish
+    - give <player> diamond 1
+    - crate key <player> horse 1
+    winblock: GOLD_PLATE //block to step on in order to win
+    checkpointblock: IRON_PLATE //block to step on in order to gain a checkpoint/respawn point
+    blocks: //blocks that will act as fail blocks.
+    - STATIONARY_LAVA
+    - STATIONARY_WATER
+    condition: break //condition that determines wether or not they need to break the block or are given it
+    blocktohold: //location of the block we set with setblock
+      world: world_the_end
+      x: -5.0
+      y: 61.0
+      z: -22.0
+      pitch: 0.0
+      yaw: 0.0
+    blocktogive: SPONGE //type of block if condition = normal
+    cost: '2'//cost to buy the arena</code></pre>
+
+<pre><code>#################################################
+#           Name: NewParkour                    #
+#           Config Version: 1.5                 #
+#           Only change this if i say so!       #
+#           ConfigRelation: Pyramid Plunder     #
+#################################################
+
+Settings:
+  console: 'Ingame commands only'
+  prefix: '&3[&9Plunder&3]'
+  noperm: '&4No permission for this command'
+  lobbymade: '&3Set lobby to world &9{0}'
+  nolobby: '&4This minigame has no lobby'
+  lobbymade: '&3Lobby set in world &9{0}'
+  noarena: '&4You are not in any arena!'
+  created: '&3Succesfully created arena &9{0}'
+  exists: '&3Arena &9{0} &3already exists'
+  noexist: '&3Arena &9{0} &3does not exist!'
+  signcreated: '&3Sign created for arena &9{0}'
+  purchased: '&3Succesfully purchased arena &9{0}'
+  joined: '&3You joined the arena &9{0}'
+  left: '&3You left the arena'
+  checkpoint: '&3Checkpoint reached'
+  checkpointrespawn: '&3Respawned at last checkpoint'
+  respawnstart: '&3Respawned at the start'
+  hasblock: '&3You already have a block!'
+  noblock: '&3You are lacking a win block'
+  noblockset: '&3This arena is lacking a win block'
+  pluginsign: '&3That sign belongs to another minigame'
+  conditionset: '&3Condition set for &9{0} &3to &9{1}'
+  nocondition: '&3No condition set for this arena'
+  Title: false
+  finish: '&3You finished arena &{0}' #Valid arena returns: {0} and %arena%. %arena% must be used when using TitleApi if u want arena return
+  sub: '&3Finish' #This will show as subtitle for finishing with TitleApi active.
+  setblock: '&3Block set to &9{0}'
+  removearena: true #Should we remove the arena on sign destroy?
+  help:
+  - '&3======[&9Pyramid&3]======'
+  - '&9/pp leave - &3Leave an arena'
+  - '&3======[&9Pyramid&3]======'
+  helpadmin:
+  - '&3=====[&9Admin Help&3]====='
+  - '&9/pp create <arena> &3- Create an arena'
+  - '&9/pp delete/remove <arena> &3- Delete an arena'
+  - '&9/pp setlobby &3- Set the lobby'
+  - '&9/pp admin &3- All admin commands'
+  - '&9/pp setblock <arena> &3- Sets the required winblock for arena'
+  - '&9/pp setcondition <arena> &3- Sets the win condition'
+  - '&3=====[&9Admin Help&3]====='
+  usecost: true
+EntitySpawn:
+  entity: 'ZOMBIE'
+  name: '&3TempleGuard'
+  amount: 5 #The spawn is set here. Accual spawn can be different.
+
+BreakItem:
+  pickaxe: 'gold_pickaxe'
+  name: '&3Robber'
+ItemList: #List as follows: <item>:<name>:<amount>:<slot>
+#slots and name can be null.
+  - 'diamond_sword:&3Creature Slayer:1:null'
+
+SignList: #Valid variables: %arena% %type% %cost%
+- '%prefix%'
+- '&9%arena%'
+- '&3%type%'
+- '&3$%cost%'
+
+Scoreboard: #Valid variables: %arena%, %space%
+  List:
+  - '&3Arena:'
+  - '&9%arena%'
+  - '&8'
+  - '&3Time:'
+  - '&9%time%'
+</code></pre>
+
+As of version 1.5(in config)  its now possible to adjust the scoreboard, the sign data and choose what items are given.
+Break Item is not specific to a particular pickaxe and any additional item works to get the "win block"
+The plugin now also allows you to add additional "custom" items without lore or enchants to the inventory of a player.
+
+Difference between normal and break:
+
+In normal mode the player is given the blocktogive block.
+This also makes them eligible to win when they step on the gold plate.
+
+In break mode they are given a pickaxe instead of the blocktogive block and in order to win must first break the block.
+They can step on the gold plate but will not finish.
+The break mode other than the normal mode also has the feature to spawn in entities which you can adjust.
+These entities will attempt to kill the player and "reset" their inventory and status.
+So they will have to break the block again and have their inventory wiped.
+*sarcastic laugh*
+
+That's all I got for you right now. 
+Did I miss anything? let me know!
